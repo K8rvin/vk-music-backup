@@ -8,7 +8,8 @@ on:
     paths-ignore: ['**.md', 'docs/**']
   workflow_dispatch:
 
-permissions: contents: read
+permissions:
+  contents: read
 
 jobs:
   test-windows:
