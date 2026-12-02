@@ -1,9 +1,9 @@
 export const PUBLIC_CONFIG = {
   donation: {
     // Заполнить реквизиты и установить true только после подтверждения владельца.
-    enabled: false,
-    cardNumber: '',
-    bank: '',
+    enabled: true,
+    cardNumber: '2204320110423425',
+    bank: 'Ozon Банк',
     recipient: '',
   },
 } as const;

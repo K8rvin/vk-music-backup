@@ -71,10 +71,24 @@ async function createApplication(): Promise<void> {
         const works = dialog instanceof HTMLDialogElement && dialog.open;
         if (dialog instanceof HTMLDialogElement) dialog.close();
         return works;
+      })(),
+      donationWorks: (() => {
+        const button = document.getElementById('donate-button');
+        const dialog = document.getElementById('about-dialog');
+        const card = document.getElementById('donation-card-number');
+        if (!button || button.classList.contains('hidden')) return false;
+        button.click();
+        const works = dialog instanceof HTMLDialogElement && dialog.open
+          && Boolean(card && card.textContent && card.textContent.trim().length > 0);
+        if (dialog instanceof HTMLDialogElement) dialog.close();
+        return works;
       })()
     })`, true);
     if (!result.apiAvailable || !result.startButton || !result.aboutWorks || result.title !== 'VK Music Backup') {
       throw new Error('Smoke test: renderer did not initialize correctly.');
+    }
+    if (PUBLIC_CONFIG.donation.enabled && !result.donationWorks) {
+      throw new Error('Smoke test: donation dialog is not configured correctly.');
     }
     const ffmpeg = resolveFfmpegPath();
     const ffmpegCheck = spawnSync(ffmpeg, ['-version'], { timeout: 20_000 });

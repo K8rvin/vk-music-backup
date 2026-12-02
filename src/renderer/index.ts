@@ -256,9 +256,11 @@ function configureAbout(state: PublicState): void {
   donateButton.classList.toggle('hidden', !donation.enabled);
   donationSection.classList.toggle('hidden', !donation.enabled);
   if (donation.enabled) {
-    element('donation-card-number').textContent = donation.cardNumber;
+    element('donation-card-number').textContent = donation.cardNumber.replace(/\D/g, '').replace(/(.{4})/g, '$1 ').trim();
     element('donation-bank').textContent = `Банк: ${donation.bank}`;
-    element('donation-recipient').textContent = `Получатель: ${donation.recipient}`;
+    const recipient = element('donation-recipient');
+    recipient.textContent = donation.recipient ? `Получатель: ${donation.recipient}` : '';
+    recipient.classList.toggle('hidden', !donation.recipient);
     donationSection.querySelector('p')!.textContent = state.donationNotice;
   }
 }
