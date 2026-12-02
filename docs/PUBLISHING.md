@@ -27,8 +27,8 @@ Microsoft Store не используется. Проект рассчитан �
 4. Создайте и отправьте тег:
 
    ```powershell
-   git tag v1.5.0
-   git push origin v1.5.0
+   git tag v1.5.2
+   git push origin v1.5.2
    ```
 
 5. GitHub Actions соберёт и подпишет установщик и создаст **черновик релиза**.

@@ -1,6 +1,6 @@
 {
   "name": "vk-music-backup",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "Локальное резервное копирование вашей музыки и плейлистов VK",
   "author": "VK Music Backup",
   "license": "MIT",
@@ -25,7 +25,7 @@
     "test:watch": "vitest",
     "smoke": "npm run build && electron . --smoke-test",
     "pack": "npm run build && electron-builder --dir",
-    "dist": "npm run build && electron-builder --win nsis --x64"
+    "dist": "npm run build && electron-builder --win nsis --x64 --publish never"
   },
   "dependencies": {
     "cheerio": "^1.2.0",
