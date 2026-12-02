@@ -21,11 +21,16 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - name: Verify signing configuration
+      - name: Check optional signing configuration
         shell: powershell
         run: |
-          if (-not $env:CSC_LINK -or -not $env:CSC_KEY_PASSWORD) {
-            throw 'Release requires WINDOWS_CODESIGN_PFX_BASE64 and WINDOWS_CODESIGN_PASSWORD secrets.'
+          $hasCertificate = [bool]$env:CSC_LINK
+          $hasPassword = [bool]$env:CSC_KEY_PASSWORD
+          if ($hasCertificate -xor $hasPassword) {
+            throw 'For code signing, configure both WINDOWS_CODESIGN_PFX_BASE64 and WINDOWS_CODESIGN_PASSWORD.'
+          }
+          if (-not $hasCertificate) {
+            Write-Host 'Building an unsigned release. SHA-256 checksums will be required.'
           }
       - name: Verify tag matches package version
         shell: powershell
@@ -64,4 +69,6 @@ jobs:
             release/*.sha256
           body: |
             Установщик Windows x64 и контрольная сумма SHA-256.
-            Перед публикацией проверьте цифровую подпись и прочитайте CHANGELOG.md.
+            Сборка может быть неподписанной: Windows SmartScreen может показать предупреждение.
+            Проверяйте SHA-256 и скачивайте только из официального репозитория.
+            Перед публикацией прочитайте CHANGELOG.md.
