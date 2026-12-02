@@ -40,6 +40,9 @@
     "typescript": "^7.0.2",
     "vitest": "^5.1.2"
   },
+  "overrides": {
+    "tar": "8.0.2"
+  },
   "build": {
     "appId": "local.vkmusicbackup",
     "productName": "VK Music Backup",
