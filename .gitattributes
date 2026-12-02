@@ -1,0 +1,7 @@
+* text=auto
+*.png binary
+*.ico binary
+*.exe binary
+*.blockmap binary
+*.pak binary
+*.dll binary

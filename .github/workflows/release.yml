@@ -1,0 +1,67 @@
+name: Signed release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+env:
+  CSC_LINK: ${{ secrets.WINDOWS_CODESIGN_PFX_BASE64 }}
+  CSC_KEY_PASSWORD: ${{ secrets.WINDOWS_CODESIGN_PASSWORD }}
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 26
+          cache: npm
+      - name: Verify signing configuration
+        shell: powershell
+        run: |
+          if (-not $env:CSC_LINK -or -not $env:CSC_KEY_PASSWORD) {
+            throw 'Release requires WINDOWS_CODESIGN_PFX_BASE64 and WINDOWS_CODESIGN_PASSWORD secrets.'
+          }
+      - name: Verify tag matches package version
+        shell: powershell
+        run: |
+          $version = (Get-Content package.json -Raw | ConvertFrom-Json).version
+          if ($env:GITHUB_REF_NAME -ne "v$version") {
+            throw "Tag $env:GITHUB_REF_NAME does not match package version $version."
+          }
+      - run: npm ci
+        shell: powershell
+      - run: npx tsc -p tsconfig.main.json --noEmit
+        shell: powershell
+      - run: npx tsc -p tsconfig.renderer.json --noEmit
+        shell: powershell
+      - run: npm test
+        shell: powershell
+      - run: npm run smoke
+        shell: powershell
+      - run: npm run dist
+        shell: powershell
+      - name: Create checksums
+        shell: powershell
+        run: |
+          $file = Get-ChildItem 'release/VK-Music-Backup-Setup-*.exe' | Select-Object -First 1
+          if (-not $file) { throw 'Installer not found.' }
+          $hash = (Get-FileHash -Algorithm SHA256 $file.FullName).Hash
+          Set-Content -NoNewline -Encoding ascii "release/$($file.Name).sha256" "$hash  $($file.Name)"
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          draft: true
+          generate_release_notes: true
+          files: |
+            release/VK-Music-Backup-Setup-*.exe
+            release/VK-Music-Backup-Setup-*.exe.blockmap
+            release/*.sha256
+          body: |
+            Установщик Windows x64 и контрольная сумма SHA-256.
+            Перед публикацией проверьте цифровую подпись и прочитайте CHANGELOG.md.

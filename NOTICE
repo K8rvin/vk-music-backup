@@ -1,0 +1,20 @@
+VK Music Backup
+
+The VK mobile-web request sequence and audio URL decoding algorithm were adapted
+from the vk_api project (https://github.com/python273/vk_api),
+Copyright (C) 2019 python273, licensed under the Apache License, Version 2.0.
+See licenses/Apache-2.0.txt.
+
+Desktop al_audio request parameters and modern audio_streams handling were adapted
+from NK Player (https://github.com/Gerasim00/NK-Player),
+Copyright (c) 2026 NK Player, licensed under the MIT License.
+See licenses/NK-Player-MIT.txt.
+
+The unmodified FFmpeg 6.1.1 essentials binary is distributed as a separate process.
+FFmpeg is licensed under GPL-3.0; see licenses/FFmpeg-GPL-3.0.txt and the packaged
+ffmpeg.exe.LICENSE/README. Corresponding upstream source is available at:
+https://github.com/FFmpeg/FFmpeg/commit/e38092ef93
+The Windows binary and its build information originate from gyan.dev via
+ffmpeg-static 5.3.0 (binary release b6.1.1).
+
+This product is not affiliated with or endorsed by VK.

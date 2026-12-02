@@ -1,0 +1,40 @@
+name: Сообщение об ошибке
+description: Проблема с установкой, авторизацией, сканированием или скачиванием
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Не прикладывайте пароль, cookies, remixsid, access token, подписанные аудиоссылки и другие секреты.**
+        Подойдут версия программы, текст ошибки, статистика и `scan-report.json` без личных данных.
+  - type: input
+    attributes:
+      label: Версия приложения
+      placeholder: Например, 1.5.0
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Версия Windows
+      placeholder: Например, Windows 11 25H2 x64
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Что произошло
+      placeholder: Опишите ошибку и приведите её текст.
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Шаги воспроизведения
+      placeholder: "1. ...\n2. ...\n3. ..."
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Ожидаемое поведение
+  - type: textarea
+    attributes:
+      label: Дополнительная информация
+      description: Без ссылок с токенами, паролей и cookies.

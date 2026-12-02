@@ -1,0 +1,17 @@
+name: Предложение улучшения
+description: Идея для удобства, совместимости или качества продукта
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes:
+      label: Какую проблему нужно решить
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Предлагаемое поведение
+    validations:
+      required: true
+  - type: textarea
+    attributes:
+      label: Альтернативы и дополнительные сведения

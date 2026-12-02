@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Бесплатная программа с открытым кодом для локального резервного копирования доступной вам музыки VK и плейлистов на Windows.">
+  <title>VK Music Backup — локальный архив вашей музыки</title>
+  <style>
+    :root { font-family: Inter, "Segoe UI", sans-serif; color: #17233c; background: #f4f7fc; --blue: #087eff; --muted: #66758c; }
+    * { box-sizing: border-box; } body { margin: 0; }
+    a { color: inherit; } .container { width: min(1040px, calc(100% - 40px)); margin: auto; }
+    nav { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; gap: 20px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 750; }
+    .mark { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 12px; color: white; background: var(--blue); font-size: 22px; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 14px; } nav a:hover { color: var(--blue); }
+    .hero { padding: 70px 0 55px; text-align: center; }
+    .eyebrow { display: inline-block; padding: 7px 12px; border-radius: 20px; color: #0864c7; background: #e4f0ff; font-size: 12px; font-weight: 650; }
+    h1 { margin: 22px auto 16px; max-width: 780px; font-size: clamp(34px, 6vw, 58px); line-height: 1.07; letter-spacing: -2px; }
+    .lead { max-width: 700px; margin: auto; color: var(--muted); font-size: 18px; line-height: 1.6; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 22px; border-radius: 11px; text-decoration: none; font-weight: 650; font-size: 14px; }
+    .primary { color: white; background: var(--blue); } .primary:hover { background: #066bd9; }
+    .secondary { border: 1px solid #dce4ef; background: white; } .secondary:hover { border-color: #a9c4e8; }
+    .note { margin-top: 15px; color: var(--muted); font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; padding-bottom: 55px; }
+    .card { padding: 22px; border: 1px solid #e0e7f1; border-radius: 15px; background: white; }
+    .card h2 { margin: 0 0 8px; font-size: 17px; } .card p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 13px; }
+    .privacy { padding: 26px; border-radius: 16px; background: #eaf6f0; color: #176541; line-height: 1.6; }
+    .steps { padding: 60px 0; } .steps h2 { text-align: center; }
+    ol { max-width: 680px; margin: 25px auto 0; padding-left: 24px; color: var(--muted); line-height: 1.9; }
+    footer { padding: 30px 0 45px; border-top: 1px solid #e0e7f1; color: var(--muted); font-size: 12px; line-height: 1.7; }
+    footer a { color: #2469b8; }
+    @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } h1 { letter-spacing: -1px; } .hero { padding-top: 40px; } nav { align-items: flex-start; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <nav>
+      <div class="brand"><span class="mark" aria-hidden="true">♫</span> VK Music Backup</div>
+      <div><a href="https://github.com/K8rvin/vk-music-backup">Исходный код</a> · <a href="https://github.com/K8rvin/vk-music-backup/issues">Поддержка</a></div>
+    </nav>
+    <main>
+      <section class="hero">
+        <span class="eyebrow">Бесплатно · Open source · Windows 10/11 x64</span>
+        <h1>Сохраните свою музыкальную коллекцию локально</h1>
+        <p class="lead">Резервное копирование доступных вам треков VK и плейлистов в MP3. С восстановлением после перерыва, отчётами о недоступных записях и без передачи данных стороннему серверу.</p>
+        <div class="actions">
+          <a class="button primary" href="https://github.com/K8rvin/vk-music-backup/releases/latest">Скачать для Windows</a>
+          <a class="button secondary" href="https://github.com/K8rvin/vk-music-backup#использование-готовой-программы">Как это работает</a>
+        </div>
+        <p class="note">Скачивайте только официальные релизы и проверяйте цифровую подпись и SHA-256.</p>
+      </section>
+      <section class="grid" aria-label="Возможности">
+        <article class="card"><h2>Моя музыка и плейлисты</h2><p>Уникальные треки, M3U8-плейлисты, обход пагинации и сохранение повторного прогресса.</p></article>
+        <article class="card"><h2>Устойчивое скачивание</h2><p>Пачки по 100, ожидание лимитов VK, повторные попытки и пропуск готовых файлов.</p></article>
+        <article class="card"><h2>Понятные отчёты</h2><p>Недоступные записи, ошибки, дубликаты и статистика по каждому плейлисту.</p></article>
+        <article class="card"><h2>Безопасная авторизация</h2><p>Вход, 2FA и капча проходят на официальном сайте VK. Приложение не спрашивает ваш пароль.</p></article>
+        <article class="card"><h2>Контроль диска</h2><p>Оценка необходимого места перед массовой операцией и предупреждение при нехватке.</p></article>
+        <article class="card"><h2>Одиночная ссылка</h2><p>Можно скачать одну доступную аудиозапись, не запуская полное резервное копирование.</p></article>
+      </section>
+      <section class="privacy"><strong>Приватность по умолчанию.</strong><br>Нет стороннего сервера, рекламы, аналитики и учётных записей разработчика. Сессия и музыка остаются на вашем компьютере.</section>
+      <section class="steps">
+        <h2>Четыре шага</h2>
+        <ol><li>Установите программу из официального релиза.</li><li>Вставьте ссылку на свой профиль и авторизуйтесь через VK.</li><li>Выберите папку на диске.</li><li>Нажмите «Скачать всё» или вставьте ссылку на один трек.</li></ol>
+      </section>
+    </main>
+    <footer>
+      Неофициальный проект с открытым кодом. Не связан с VK и не одобрен VK. Не восстанавливает удалённый контент и не обходит DRM, капчу или ограничения доступа.<br>
+      <a href="https://github.com/K8rvin/vk-music-backup/blob/main/LICENSE">Лицензия</a> · <a href="https://github.com/K8rvin/vk-music-backup/blob/main/SECURITY.md">Безопасность</a> · <a href="https://github.com/K8rvin/vk-music-backup/blob/main/SUPPORT.md">Поддержка</a>
+    </footer>
+  </div>
+</body>
+</html>

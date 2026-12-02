@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VK Music Backup</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 48 48" role="img"><rect x="3" y="3" width="42" height="42" rx="14" fill="currentColor" opacity=".12"/><path fill="currentColor" d="M19 13v17.2a6 6 0 1 0 3 5.2V20l12-3v9.2a6 6 0 1 0 3 5.2V9L19 13Zm3 22v5m0-5-5-5m5 5 5-5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div>
+        <h1>VK Music Backup</h1>
+        <p>Локальная копия вашей музыки и плейлистов</p>
+      </div>
+    </div>
+    <div class="account-area">
+      <button id="donate-button" class="button ghost small hidden" type="button">♥ Поддержать</button>
+      <button id="about-button" class="button ghost small" type="button">О проекте</button>
+      <span id="auth-badge" class="badge neutral">Не авторизован</span>
+      <button id="logout-button" class="button ghost small hidden" type="button">Выйти из VK</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="card setup-card" aria-labelledby="setup-title">
+      <div class="section-heading">
+        <span class="step">1</span>
+        <div>
+          <h2 id="setup-title">Профиль и папка</h2>
+          <p>Работает только с вашим авторизованным аккаунтом</p>
+        </div>
+      </div>
+
+      <div class="form-grid">
+        <div class="field profile-field">
+          <label for="profile-url">Ссылка на ваш профиль</label>
+          <div class="input-action">
+            <input id="profile-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://vk.ru/id123456">
+            <button id="login-button" class="button secondary" type="button">Войти через VK</button>
+          </div>
+          <p class="hint">Вход, 2FA и капча выполняются на официальном сайте VK. Приложение не видит ваш пароль.</p>
+        </div>
+
+        <div class="field">
+          <label for="output-dir">Папка для сохранения</label>
+          <div class="input-action">
+            <input id="output-dir" type="text" readonly title="Выберите папку кнопкой справа">
+            <button id="choose-output-button" class="button secondary" type="button">Выбрать…</button>
+          </div>
+          <p class="hint">Дубликаты скачиваются один раз. Плейлисты сохраняются отдельными M3U8-файлами.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card action-card" aria-labelledby="download-title">
+      <div class="section-heading action-heading">
+        <span class="step">2</span>
+        <div>
+          <h2 id="download-title">Резервное копирование</h2>
+          <p>«Моя музыка» и все ваши плейлисты</p>
+        </div>
+      </div>
+
+      <button id="start-button" class="button primary start-button" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 3a1 1 0 1 1 2 0v10.6l3.3-3.3a1 1 0 0 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V3ZM5 19a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2H5Z"/></svg>
+        <span id="start-button-text">Скачать всё</span>
+      </button>
+
+      <div class="single-download">
+        <label for="audio-url">Или скачайте одну аудиозапись по ссылке</label>
+        <div class="input-action">
+          <input id="audio-url" type="text" autocomplete="off" spellcheck="false" placeholder="https://vk.ru/audio123_456">
+          <button id="single-button" class="button secondary" type="button">Скачать по ссылке</button>
+        </div>
+        <p class="hint">Поддерживаются audio123_456, audio-123_456 и ссылки VK с ?z=audio…</p>
+      </div>
+
+      <div id="message" class="message" role="status" aria-live="polite">Вставьте ссылку на профиль, войдите в VK и выберите папку.</div>
+
+      <div class="progress-block">
+        <div class="progress-labels">
+          <span id="progress-caption">Ожидание запуска</span>
+          <strong id="progress-value">0 / 0</strong>
+        </div>
+        <progress id="overall-progress" max="100" value="0" aria-label="Общий прогресс"></progress>
+        <div id="current-track" class="current-track">Нет активной загрузки</div>
+      </div>
+
+      <div class="stats" aria-label="Статистика скачивания">
+        <div class="stat"><span>Уникальных</span><strong id="stat-total">0</strong></div>
+        <div class="stat available"><span>Доступно</span><strong id="stat-available">0</strong></div>
+        <div class="stat success"><span>Скачано</span><strong id="stat-downloaded">0</strong></div>
+        <div class="stat skipped"><span>Уже было</span><strong id="stat-skipped">0</strong></div>
+        <div class="stat unavailable"><span>Недоступно</span><strong id="stat-unavailable">0</strong></div>
+        <div class="stat duplicates"><span>Повторы</span><strong id="stat-duplicates">0</strong></div>
+        <div class="stat error"><span>Ошибки</span><strong id="stat-failed">0</strong></div>
+      </div>
+
+      <div class="controls">
+        <button id="pause-button" class="button secondary hidden" type="button">Пауза</button>
+        <button id="resume-button" class="button primary hidden" type="button">Продолжить</button>
+        <button id="cancel-button" class="button danger hidden" type="button">Отменить</button>
+        <button id="open-output-button" class="button ghost" type="button">Открыть папку</button>
+      </div>
+    </section>
+
+    <section class="card tracks-card" aria-labelledby="tracks-title">
+      <div class="tracks-header">
+        <div>
+          <h2 id="tracks-title">Найденные треки <span id="tracks-count" class="counter">0</span></h2>
+          <p id="tracks-subtitle">Список появится после сканирования</p>
+        </div>
+        <div class="table-controls">
+          <select id="track-filter" aria-label="Фильтр треков" disabled>
+            <option value="all">Все записи</option>
+            <option value="downloadable">Доступные</option>
+            <option value="unavailable">Недоступные</option>
+            <option value="errors">Ошибки</option>
+            <option value="done">Скачанные</option>
+          </select>
+          <input id="track-search" class="search" type="search" placeholder="Поиск по трекам…" aria-label="Поиск по найденным трекам" disabled>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Трек</th><th>Длительность</th><th>Статус</th></tr></thead>
+          <tbody id="tracks-body"></tbody>
+        </table>
+        <div id="tracks-empty" class="empty-state">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path fill="currentColor" d="M25 12v30.3a11 11 0 1 0 4 8.5V23l24-5v18.3a11 11 0 1 0 4 8.5V6L25 12Z"/></svg>
+          <p>Пока здесь пусто</p>
+          <span>Нажмите «Скачать всё», чтобы получить список вашей музыки</span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <span><span class="privacy-dot"></span> Все файлы и сессия хранятся только на этом компьютере</span>
+      <span>Недоступные записи — в unavailable.csv, ошибки — в errors.csv</span>
+    </footer>
+  </main>
+
+  <dialog id="about-dialog" class="about-dialog" aria-labelledby="about-title">
+    <div class="about-header">
+      <div>
+        <h2 id="about-title">VK Music Backup</h2>
+        <p>Версия <span id="about-version">—</span> · бесплатно · open source</p>
+      </div>
+      <button id="about-close-icon" class="dialog-close" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <p>Локальная резервная копия музыки, доступной вам в аккаунте VK. Без стороннего сервера, рекламы и аналитики.</p>
+    <div class="legal-note">Неофициальный проект. Не связан с VK и не одобрен VK. Не обходит DRM, капчу и ограничения доступа.</div>
+    <section id="donation-section" class="donation-section hidden" aria-labelledby="donation-title">
+      <h3 id="donation-title">Поддержать проект</h3>
+      <p>Добровольный донат не является покупкой и не открывает дополнительные функции.</p>
+      <div class="donation-card">
+        <span>Номер карты</span>
+        <strong id="donation-card-number"></strong>
+        <span id="donation-bank"></span>
+        <span id="donation-recipient"></span>
+      </div>
+      <button id="copy-card-button" class="button primary" type="button">Копировать номер карты</button>
+      <p id="copy-status" class="hint" role="status"></p>
+    </section>
+    <div class="about-links">Лицензия MIT для кода проекта · сторонние компоненты сохраняют свои лицензии</div>
+    <button id="about-close-button" class="button secondary" type="button">Закрыть</button>
+  </dialog>
+
+  <div id="toast" class="toast hidden" role="alert"></div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>
