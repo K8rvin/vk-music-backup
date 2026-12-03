@@ -219,8 +219,10 @@ export class VkAuthService {
       const cleanup = () => {
         clearInterval(interval);
         if (timeout) clearTimeout(timeout);
-        if (!window.webContents.isDestroyed()) window.webContents.removeListener('dom-ready', check);
-        window.removeListener('closed', onClosed);
+        if (!window.isDestroyed()) {
+          if (!window.webContents.isDestroyed()) window.webContents.removeListener('dom-ready', check);
+          window.removeListener('closed', onClosed);
+        }
         if (this.loginWindow === window) this.loginWindow = null;
         this.loginInProgress = false;
       };

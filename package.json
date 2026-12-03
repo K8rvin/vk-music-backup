@@ -1,6 +1,6 @@
 {
   "name": "vk-music-backup",
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": "Локальное резервное копирование вашей музыки и плейлистов VK",
   "author": "VK Music Backup",
   "license": "MIT",
