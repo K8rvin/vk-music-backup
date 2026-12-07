@@ -59,7 +59,7 @@ jobs:
           $hash = (Get-FileHash -Algorithm SHA256 $file.FullName).Hash
           Set-Content -NoNewline -Encoding ascii "release/$($file.Name).sha256" "$hash  $($file.Name)"
       - name: Publish GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           draft: true
           generate_release_notes: true
